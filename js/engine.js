@@ -979,7 +979,7 @@ async function replayEnding(id, f) {
 
 // ─── 結果のシェア（作品名と結末の名前だけ。架空の人名や紙名は入れない）───
 const GAME_URL = "https://yomogisanbo.github.io/gouwan/";
-function shareText(e) { return `『剛腕 ―小沢一郎 2009―』\nたどり着いた結末：${e.title}\n${e.share || ""}`.trim(); }
+function shareText(e) { return `『剛腕 ―小沢一郎 2009―』\nたどり着いた結末：${e.title}\n${e.share || ""}\n#剛腕2009`.trim(); }
 function shareResult(e) {
   const text = shareText(e);
   const url = GAME_URL || location.href.split("#")[0].split("?")[0];
