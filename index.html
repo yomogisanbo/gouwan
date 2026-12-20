@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#14161b">
+<title>剛腕 ―小沢一郎 2009―</title>
+<meta name="claude:search" content="2009年から2010年の日本の政局を舞台にした、選択肢で物語が分かれる政治ノベルゲーム。小沢一郎として代表選、総選挙、政権運営、代表選を戦い、19のエンディングのどれかにたどり着く。二つ折り携帯、新聞の切り抜き帳、当時のパソコンで見る匿名掲示板が出てくる、油絵風の暗い画面。">
+<meta name="description" content="2009年5月、代表辞任の朝。あなたは小沢一郎として、政権交代と、その先の「もしも」を選ぶ。史実をもとにした政治ノベルゲーム。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="剛腕 ―小沢一郎 2009―">
+<meta property="og:description" content="2009年5月、代表辞任の朝。あなたの決断で、政権交代のその先が変わる。">
+<meta property="og:url" content="https://yomogisanbo.github.io/gouwan/">
+<meta property="og:image" content="https://yomogisanbo.github.io/gouwan/img/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/era2009.css">
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+    <div id="bg"></div>
+    <div id="portrait"></div>
+    <div id="dateplate" hidden></div>
+  </div>
+
+  <header id="hud" hidden>
+    <div class="hud-item"><span class="hud-label">世論</span><b id="hud-sup">27</b></div>
+    <div class="hud-item"><span class="hud-label">グループ</span><b id="hud-grp">50</b></div>
+    <div class="hud-item"><span class="hud-label">連立</span><b id="hud-coal">12</b></div>
+    <div class="hud-item"><span class="hud-label">実行力</span><b id="hud-exe">10</b></div>
+    <div class="hud-item"><span class="hud-label">圧力</span><b id="hud-prs">14</b></div>
+  </header>
+
+  <section id="dialog" hidden>
+    <div id="nameplate"></div>
+    <div id="text"></div>
+    <div id="choices"></div>
+    <div id="tapnext">▼</div>
+  </section>
+
+  <section id="overlay" hidden></section>
+
+  <nav id="dock" hidden>
+    <button id="btn-phone" class="dock-btn">携帯<i id="phone-badge" class="dbadge" hidden></i></button>
+    <button id="btn-paper" class="dock-btn">新聞<i id="paper-badge" class="dbadge" hidden></i></button>
+    <button id="btn-pc" class="dock-btn">パソコン<i id="pc-badge" class="dbadge" hidden></i></button>
+    <button id="btn-dict" class="dock-btn">事典</button>
+    <button id="btn-skip" class="dock-btn">早送り</button>
+    <button id="btn-sound" class="dock-btn">音</button>
+  </nav>
+
+  <!-- 二つ折りの携帯電話 -->
+  <section id="phone" hidden>
+    <div class="flip">
+      <div class="flip-top">
+        <div class="flip-screen">
+          <div class="k-status"><span>▮▮▮</span><span id="phone-clock"></span><span>▮▮▯</span></div>
+          <div class="flip-tabs"><button data-tab="mail" class="on">メール</button><button data-tab="tv">ワンセグ</button></div>
+          <div id="phone-body"></div>
+        </div>
+      </div>
+      <div class="flip-hinge"></div>
+      <div class="flip-bottom"><button id="phone-close">閉じる</button><div class="keys"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>*</i><i>0</i><i>#</i></div></div>
+    </div>
+  </section>
+
+  <!-- 新聞の切り抜き帳 -->
+  <section id="scrap" hidden></section>
+  <!-- 事務所のパソコン -->
+  <section id="pc" hidden></section>
+
+  <section id="dict" hidden></section>
+  <div id="toasts"></div>
+</div>
+
+<script src="js/audio.js"></script>
+<script src="js/data.js"></script>
+<script src="js/systems.js"></script>
+<script src="js/prologue.js"></script>
+<script src="js/t1.js"></script>
+<script src="js/t2.js"></script>
+<script src="js/t3.js"></script>
+<script src="js/t5.js"></script>
+<script src="js/t7.js"></script>
+<script src="js/t9.js"></script>
+<script src="js/extra.js"></script>
+<script src="js/ifroute.js"></script>
+<script src="js/dict2.js"></script>
+<script src="js/echo.js"></script>
+<script src="js/echo2.js"></script>
+<script src="js/branches.js"></script>
+<script src="js/meeting.js"></script>
+<script src="js/votes.js"></script>
+<script src="js/callbacks.js"></script>
+<script src="js/incidents.js"></script>
+<script src="js/timers.js"></script>
+<script src="js/ideas.js"></script>
+<script src="js/world.js"></script>
+<script src="js/opposition.js"></script>
+<script src="js/newparty.js"></script>
+<script src="js/routes3.js"></script>
+<script src="js/bigbranch.js"></script>
+<script src="js/hatofutenma.js"></script>
+<script src="js/ozfutenma.js"></script>
+<script src="js/realnews.js"></script>
+<script src="js/endings.js"></script>
+<script src="js/endings2.js"></script>
+<script src="js/epilogue.js"></script>
+<script src="js/followups.js"></script>
+<script src="js/politics2.js"></script>
+<script src="js/echoes3.js"></script>
+<script src="js/kan09.js"></script>
+<script src="js/pm2.js"></script>
+<script src="js/chrono.js"></script>
+<script src="js/fixes.js"></script>
+<script src="js/engine.js"></script>
+</body>
+</html>
