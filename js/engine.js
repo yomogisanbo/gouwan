@@ -790,6 +790,7 @@ async function showEnding(id) {
     ${G.econ && G.econ.cur ? `<h3 style="font-size:16px;margin-top:22px">経済指標</h3>${econTable(G)}` : ""}
     <h3 style="font-size:16px;margin-top:22px">最後の数字</h3>
     <table>${Object.entries(STAT_LABEL).map(([k, l]) => `<tr><td>${l}</td><td>${G.stats[k]}${STAT_UNIT[k]}</td></tr>`).join("")}</table>
+    <p class="end-credit">制作：よもぎ参謀（<a href="https://x.com/yomogisanbo" target="_blank" rel="noopener">@yomogisanbo</a>）</p>
     <button class="btn-main share" id="to-share">結果をシェアする</button>
     <button class="btn-main" id="to-title">タイトルへ</button></div>`);
   const seen = JSON.parse(store.get(ENDS_KEY) || "[]");
@@ -904,7 +905,8 @@ function showTitle() {
     <button class="btn-main t-small" id="t-timer">制限時間：${OPTS.timer ? "あり" : "なし"}</button>
     ${Object.keys(turns).length ? '<button class="btn-main t-small" id="t-turn">ターンを選んで始める</button>' : ""}
     <button class="btn-main t-small" id="t-ends">エンディング一覧　${seenN} / ${Object.keys(ENDINGS).length}</button>
-    <p class="title-note">この作品は史実をもとにしたフィクションです。<br>史実と異なる展開、発言、出来事が含まれます。<br>報道機関と一部の人物は架空です。</p></div>`);
+    <p class="title-note">この作品は史実をもとにしたフィクションです。<br>史実と異なる展開、発言、出来事が含まれます。<br>報道機関と一部の人物は架空です。</p>
+    <p class="title-credit">制作：よもぎ参謀（<a href="https://x.com/yomogisanbo" target="_blank" rel="noopener" id="t-credit">@yomogisanbo</a>）</p></div>`);
   const start = (fromSave, e) => {
     if (e) e.stopPropagation();
     Sound.init(); Sound.fx("stamp");
@@ -915,6 +917,7 @@ function showTitle() {
   o.querySelector("#t-new").onclick = (e) => start(false, e);
   const c = o.querySelector("#t-cont"); if (c) c.onclick = (e) => start(true, e);
   const tt = o.querySelector("#t-turn"); if (tt) tt.onclick = (e) => { e.stopPropagation(); Sound.init(); Sound.fx("click"); showTurnSelect(); };
+  { const cr = o.querySelector("#t-credit"); if (cr) cr.onclick = (e) => e.stopPropagation(); }
   o.querySelector("#t-ends").onclick = (e) => { e.stopPropagation(); Sound.init(); Sound.fx("click"); showGallery(); };
   o.querySelector("#t-timer").onclick = (e) => {
     e.stopPropagation(); OPTS.timer = !OPTS.timer; store.set(OPT_KEY, JSON.stringify(OPTS));

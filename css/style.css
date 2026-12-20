@@ -72,6 +72,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .title-sub { font-family: var(--gothic); font-size: 12px; letter-spacing: .3em; color: var(--ink-dim); margin-bottom: 26px; }
 .btn-main { min-width: 220px; padding: 14px 24px; border: 1px solid var(--accent); color: var(--ink); letter-spacing: .3em; font-size: 15px; background: rgba(0,0,0,.4); margin-top: 10px; }
 .btn-main:active { background: rgba(184,145,63,.25); }
+.title-credit, .end-credit { font-family: var(--gothic); font-size: 11px; color: var(--ink-dim); text-align: center; margin-top: 10px; letter-spacing: .05em; }
+.title-credit a, .end-credit a { color: var(--gold, #c9a86a); text-decoration: none; border-bottom: 1px solid currentColor; }
+.end-credit { margin: 26px 0 6px; }
 .title-note { font-family: var(--gothic); font-size: 10px; color: var(--ink-dim); margin-top: 22px; text-align: center; line-height: 1.7; }
 
 /* 章のカード */
